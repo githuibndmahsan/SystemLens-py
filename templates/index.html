@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SystemLens | Enterprise Hardware Intelligence</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <div class="layout">
+        <aside class="sidebar glass">
+            <div class="brand">
+                <div class="logo">SL</div>
+                <div>
+                    <h1>System<span>Lens</span></h1>
+                    <p>Hardware Intelligence Platform</p>
+                </div>
+            </div>
+
+            <div class="nav-title">Dashboard</div>
+            <button class="nav active" onclick="switchLevel('overview')">Overview</button>
+            <button class="nav" onclick="switchLevel('basic')">Level 1 — Basic</button>
+            <button class="nav" onclick="switchLevel('advanced')">Level 2 — Advanced</button>
+            <button class="nav" onclick="switchLevel('health')">Level 3 — Health</button>
+
+            <div class="nav-title">Actions</div>
+            <button class="nav" onclick="runScan()">New Scan</button>
+            <button class="nav" onclick="exportPdf()">Export PDF</button>
+            <button class="nav" onclick="exportJson()">Export JSON</button>
+
+            <div class="trust-box">
+                <span class="dot"></span>
+                <div>
+                    <strong>Verified Data Mode</strong>
+                    <p>No fake specs. No guesses. Missing values show as Not Available.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar glass">
+                <div>
+                    <div class="eyebrow">Enterprise Device Intelligence</div>
+                    <h2>Device Intelligence Dashboard</h2>
+                    <p id="subtitle">Click New Scan to generate a verified hardware report.</p>
+                </div>
+                <div class="actions">
+                    <button onclick="exportJson()">JSON</button>
+                    <button onclick="exportPdf()">PDF Report</button>
+                    <button onclick="runScan()" class="primary">New Scan</button>
+                </div>
+            </header>
+
+            <section class="hero glass">
+                <div>
+                    <div class="eyebrow">Scan • Verify • Share</div>
+                    <h1>Complete hardware identity, deep detection, and health assessment.</h1>
+                    <p>
+                        Designed for buyers, sellers, technicians, students, freelancers, and organizations
+                        who need a clean, trustworthy hardware report.
+                    </p>
+
+                    <div id="scanSteps" class="scan-steps">
+                        <span>Waiting for scan</span>
+                    </div>
+                </div>
+
+                <div class="hero-score">
+                    <div class="score-ring">
+                        <strong id="ringScore">--</strong>
+                        <small>/100</small>
+                    </div>
+                    <p id="overallStatus">Not scanned</p>
+                </div>
+            </section>
+
+            <section class="kpi-grid">
+                <div class="kpi">
+                    <label>Overall Health</label>
+                    <strong id="overallScore">--</strong>
+                    <span id="healthText">Run scan</span>
+                </div>
+
+                <div class="kpi">
+                    <label>Storage Health</label>
+                    <strong id="storageStatus">--</strong>
+                    <span>SMART status</span>
+                </div>
+
+                <div class="kpi">
+                    <label>Memory Load</label>
+                    <strong id="ramUsage">--</strong>
+                    <span>Live RAM usage</span>
+                </div>
+
+                <div class="kpi">
+                    <label>Processor Load</label>
+                    <strong id="cpuUsage">--</strong>
+                    <span>Live CPU usage</span>
+                </div>
+            </section>
+
+            <section class="device glass">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Detected Device</div>
+                        <h3>Device Summary</h3>
+                    </div>
+                    <span class="live">Live Agent</span>
+                </div>
+                <div id="deviceSummary" class="summary-grid empty">
+                    Click New Scan to collect live hardware data.
+                </div>
+            </section>
+
+            <section id="componentGrid" class="component-grid"></section>
+
+            <section class="levels glass">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Structured Results</div>
+                        <h3>Hardware Analysis Levels</h3>
+                        <p>Basic identification, advanced hardware evidence, and health assessment are separated for clarity.</p>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button id="tab-overview" class="active" onclick="switchLevel('overview')">Overview</button>
+                    <button id="tab-basic" onclick="switchLevel('basic')">Level 1 — Basic</button>
+                    <button id="tab-advanced" onclick="switchLevel('advanced')">Level 2 — Advanced</button>
+                    <button id="tab-health" onclick="switchLevel('health')">Level 3 — Health</button>
+                </div>
+
+                <div id="levelContent" class="level-content">
+                    Run a new scan to view verified hardware intelligence.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
