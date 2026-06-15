@@ -9,13 +9,11 @@ from collectors import (
     get_network_info,
     get_motherboard_info
 )
-from database.db import init_db, save_scan, get_latest_scan
 from reports.json_report import export_json
 from reports.pdf_report import export_pdf
 from health_score import calculate_health_score
 
 app = Flask(__name__)
-init_db()
 
 def collect_all_specs():
     data = {
